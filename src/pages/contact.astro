@@ -1,0 +1,54 @@
+---
+import "./contact.scss";
+import Layout from "@/layouts/Layout.astro";
+import { sendInquiry } from "@/lib/mail";
+
+const values = { name: "", email: "", tel: "", message: "" };
+const errors: Partial<Record<keyof typeof values, string>> = {};
+let status: "input" | "sent" | "failed" = "input";
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  for (const key of Object.keys(values) as (keyof typeof values)[]) values[key] = String(form.get(key) ?? "").trim();
+
+  if (!values.name || values.name.length > 100) errors.name = "お名前を100文字以内で入力してください。";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || values.email.length > 254) errors.email = "メールアドレスを正しく入力してください。";
+  if (values.tel && !/^[\d+\-() ]{8,20}$/.test(values.tel)) errors.tel = "電話番号を半角数字で入力してください。";
+  if (!values.message || values.message.length > 3000) errors.message = "お問い合わせ内容を3000文字以内で入力してください。";
+
+  if (Object.values(errors).some(Boolean)) {
+    Astro.response.status = 400;
+  } else if (form.get("website")) {
+    status = "sent"; // 人には見えない欄への入力＝自動投稿。送信せずに終える
+  } else {
+    status = (await sendInquiry(values)) ? "sent" : "failed";
+    if (status === "failed") Astro.response.status = 503;
+  }
+}
+---
+<Layout title="お問い合わせ">
+  {status === "sent" ? <p role="status">送信しました。お問い合わせありがとうございます。</p> : (
+    <form class="p-contact" method="post">
+      {status === "failed" && <p class="p-contact__error" role="alert">送信できませんでした。入力内容は残っています。時間をおいて、もう一度お試しください。</p>}
+      <label for="name">お名前（必須）</label>
+      <input id="name" name="name" autocomplete="name" required maxlength="100" value={values.name} aria-describedby="name-error" />
+      <p class="p-contact__error" id="name-error">{errors.name}</p>
+
+      <label for="email">メールアドレス（必須）</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" value={values.email} aria-describedby="email-error" />
+      <p class="p-contact__error" id="email-error">{errors.email}</p>
+
+      <label for="tel">電話番号</label>
+      <input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="20" value={values.tel} aria-describedby="tel-error" />
+      <p class="p-contact__error" id="tel-error">{errors.tel}</p>
+
+      <label for="message">お問い合わせ内容（必須）</label>
+      <textarea id="message" name="message" rows="8" required maxlength="3000" aria-describedby="message-error">{values.message}</textarea>
+      <p class="p-contact__error" id="message-error">{errors.message}</p>
+
+      <div class="p-contact__trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+      <p><a href="/privacy" target="_blank">プライバシーポリシー</a>をご確認のうえ、送信してください。</p>
+      <button class="c-button" type="submit">送信する</button>
+    </form>
+  )}
+</Layout>

@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "manda-sharoshi",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  // binding の名前は astro.config.mjs と一致させる
+  // database_id は本番公開時に「wrangler d1 create」で発行された値へ差し替える
+  "d1_databases": [
+    { "binding": "DB", "database_name": "manda-sharoshi", "database_id": "dc705f2b-c9c8-4499-b7a1-fd5705bfffd8" }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "manda-sharoshi-media" }],
+  "kv_namespaces": [
+    { "binding": "SESSION", "id": "eb38baf56961437dab1fb6365dea75fa" }
+  ],
+  // 予約公開用（毎分チェック）
+  "triggers": { "crons": ["* * * * *"] },
+  "durable_objects": {
+    "bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EmDashRoom"] }]
+}

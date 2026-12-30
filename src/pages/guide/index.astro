@@ -1,0 +1,8 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { guideItems } from "@/data/navItems";
+export const prerender = true;
+---
+<Layout title="業務案内">
+  <ul>{guideItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+</Layout>

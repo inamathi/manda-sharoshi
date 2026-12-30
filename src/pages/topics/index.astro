@@ -1,0 +1,15 @@
+---
+import { getEmDashCollection } from "emdash";
+import Layout from "@/layouts/Layout.astro";
+import TopicsList from "@/components/TopicsList.astro";
+
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+const { entries, nextCursor, error } = await getEmDashCollection("topics", {
+  status: "published", orderBy: { date: "desc" }, limit: 20, cursor,
+});
+if (error) { console.error("TOPICSの取得に失敗", error); Astro.response.status = 500; }
+---
+<Layout title="TOPICS">
+  {error ? <p>お知らせを読み込めませんでした。</p> : <TopicsList items={entries} />}
+  {nextCursor && <p><a href={`/topics?cursor=${encodeURIComponent(nextCursor)}`}>以前のお知らせ</a></p>}
+</Layout>

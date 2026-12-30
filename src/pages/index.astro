@@ -1,0 +1,22 @@
+---
+import { getEmDashCollection } from "emdash";
+import Layout from "@/layouts/Layout.astro";
+import TopicsList from "@/components/TopicsList.astro";
+import { guideItems } from "@/data/navItems";
+
+const { entries, error } = await getEmDashCollection("topics", {
+  status: "published", orderBy: { date: "desc" }, limit: 5,
+});
+if (error) console.error("TOPICSの取得に失敗", error);
+---
+<Layout>
+  <h1>M&amp;A社労士事務所</h1>
+  <p class="c-draft">【原稿待ち】事務所の紹介文とメイン画像を入れてください。</p>
+
+  <h2>業務案内</h2>
+  <ul>{guideItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+
+  <h2>TOPICS</h2>
+  {error ? <p>お知らせを読み込めませんでした。</p> : <TopicsList items={entries} />}
+  <p><a href="/topics">TOPICS一覧へ</a></p>
+</Layout>

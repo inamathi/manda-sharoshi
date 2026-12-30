@@ -1,0 +1,23 @@
+---
+import { getEmDashCollection } from "emdash";
+import Layout from "@/layouts/Layout.astro";
+import { fileUrl } from "@/lib/file";
+
+const { entries, error } = await getEmDashCollection("documents", { status: "published" });
+if (error) console.error("PDFの取得に失敗", error);
+const files = entries.flatMap(({ data }) => {
+  const url = fileUrl(data.file);
+  return url ? [{ title: data.title, url }] : [];
+});
+---
+<Layout title="報酬表">
+  <div class="c-table__wrap">
+    <table class="c-table">
+      <thead><tr><th scope="col">業務</th><th scope="col">報酬</th></tr></thead>
+      <tbody><tr><td class="c-draft">【原稿待ち】</td><td class="c-draft">【原稿待ち】</td></tr></tbody>
+    </table>
+  </div>
+  <h2>PDFダウンロード</h2>
+  {files.length === 0 && <p>PDFは準備中です。</p>}
+  <ul>{files.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.title}（PDF）</a></li>)}</ul>
+</Layout>

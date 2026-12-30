@@ -1,0 +1,23 @@
+---
+import { getEmDashEntry } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Layout from "@/layouts/Layout.astro";
+import { formatDate } from "@/lib/format";
+import { fileUrl } from "@/lib/file";
+
+const { entry, error } = await getEmDashEntry("topics", Astro.params.slug!);
+if (error) { console.error("記事の取得に失敗", error); return new Response("記事を読み込めませんでした", { status: 500 }); }
+// 本文なしの404を返すと、Astroが404ページを表示する
+if (!entry) return new Response(null, { status: 404 });
+
+const { title, date, image, body, pdf } = entry.data;
+const day = formatDate(date);
+const pdfUrl = fileUrl(pdf);
+---
+<Layout title={title}>
+  {day && <p><time datetime={day.iso}>{day.label}</time></p>}
+  {image && <Image image={image} />}
+  {body && <PortableText value={body} />}
+  {pdfUrl && <p><a href={pdfUrl} target="_blank" rel="noopener">添付PDFを開く</a></p>}
+  <p><a href="/topics">TOPICS一覧へ</a></p>
+</Layout>

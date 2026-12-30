@@ -1,0 +1,38 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "ja",
+  "settings": { "title": "M&A社労士事務所" },
+  "collections": [
+    {
+      "slug": "topics", "label": "TOPICS", "labelSingular": "記事", "icon": "file-text",
+      "sortOrder": 1, "supports": ["drafts", "revisions", "scheduling"],
+      "urlPattern": "/topics/{slug}", "dateField": "date",
+      "fields": [
+        { "slug": "title", "label": "タイトル", "type": "string", "required": true },
+        { "slug": "date", "label": "掲載日", "type": "datetime", "required": true, "indexed": true },
+        { "slug": "image", "label": "画像（なくても可）", "type": "image" },
+        { "slug": "body", "label": "本文", "type": "portableText" },
+        { "slug": "pdf", "label": "添付PDF（なくても可）", "type": "file" }
+      ]
+    },
+    {
+      "slug": "links", "label": "リンク", "labelSingular": "リンク", "icon": "link",
+      "sortOrder": 2, "routable": false, "supports": ["drafts"],
+      "fields": [
+        { "slug": "title", "label": "サイト名", "type": "string", "required": true },
+        { "slug": "url", "label": "URL", "type": "url", "required": true },
+        { "slug": "description", "label": "説明", "type": "text" },
+        { "slug": "order", "label": "並び順（小さい数字が上）", "type": "integer", "required": true, "indexed": true, "defaultValue": 100 }
+      ]
+    },
+    {
+      "slug": "documents", "label": "報酬表PDF", "labelSingular": "PDF", "icon": "file",
+      "sortOrder": 3, "routable": false, "supports": ["drafts"],
+      "fields": [
+        { "slug": "title", "label": "表示名", "type": "string", "required": true },
+        { "slug": "file", "label": "PDFファイル", "type": "file", "required": true }
+      ]
+    }
+  ]
+}

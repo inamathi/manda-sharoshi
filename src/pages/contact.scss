@@ -1,0 +1,9 @@
+@use "../styles/var" as *;
+
+.p-contact {
+  max-width: 640px;
+  label { display: block; font-weight: 700; }
+  input, textarea { width: 100%; padding: .625rem; border: 1px solid $c-sub; border-radius: 4px; font: inherit; }
+  &__error { min-height: 1.8em; margin: 0 0 .5rem; color: $c-error; }
+  &__trap { position: absolute; left: -9999px; }
+}

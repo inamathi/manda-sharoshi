@@ -1,0 +1,26 @@
+@use "../styles/var" as *;
+
+.l-header {
+  border-bottom: 1px solid $c-line;
+
+  &__inner { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 1rem; }
+  &__logo { color: $c-text; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+  &__toggle { padding: .5rem 1rem; border: 1px solid $c-main; border-radius: 4px; background: #fff; color: $c-main; font: inherit; }
+  &__nav { display: none; &.is-open { display: block; } }
+  &__list { max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
+  &__link {
+    display: block;
+    padding: .75rem 1rem;
+    color: $c-text;
+    text-decoration: none;
+    &[aria-current="page"] { color: $c-main; font-weight: 700; }
+    &:hover { text-decoration: underline; }
+  }
+
+  @media (min-width: $bp-lg) {
+    &__toggle { display: none; }
+    &__nav { display: block; }
+    &__list { display: flex; padding: 0 .25rem .5rem; }
+    &__link { padding: .5rem .75rem; font-size: .9375rem; }
+  }
+}

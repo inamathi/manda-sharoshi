@@ -1,0 +1,30 @@
+---
+import "./Header.scss";
+import { navItems } from "@/data/navItems";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+---
+<header class="l-header">
+  <div class="l-header__inner">
+    <a class="l-header__logo" href="/">M&amp;A社労士事務所</a>
+    <button class="l-header__toggle" type="button" aria-expanded="false" aria-controls="global-nav">メニュー</button>
+  </div>
+  <nav class="l-header__nav" id="global-nav" aria-label="メインメニュー">
+    <ul class="l-header__list">
+      {navItems.map((item) => (
+        <li><a class="l-header__link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".l-header__toggle");
+  const nav = document.querySelector<HTMLElement>(".l-header__nav");
+  button?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("is-open") ?? false;
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "閉じる" : "メニュー";
+  });
+</script>
