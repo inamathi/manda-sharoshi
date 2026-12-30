@@ -1,0 +1,70 @@
+@use "../styles/var" as *;
+
+$c-hero: #fff3df;      // 写真になじむクリーム色
+$c-hero-text: #3d2513; // 木の色に合わせたこげ茶
+
+// メイン画像。写真（photo）・コピー（copy）・リード（lead）の並び
+//   スマホ      ：コピー → 写真 → リード
+//   768px以上   ：写真の右上にコピー、リードは写真の下
+//   1024px以上  ：写真の右上にコピーとリード
+// 右側の人形も写真の意味に必要なので、文字や膜で隠さない
+.p-hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.75rem 1rem;
+  background: linear-gradient(120deg, #fbd59a, $c-hero 65%);
+  color: $c-hero-text;
+
+  &__copy {
+    margin: 0;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+    font-size: clamp(1.625rem, 8vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .06em;
+    span { display: block; }
+  }
+  &__lead { max-width: 44em; margin: 1rem 0 0; line-height: 1.9; }
+
+  &--photo {
+    display: grid;
+    padding: 0;
+    background: $c-hero;
+  }
+  &--photo &__body { display: contents; }
+  &--photo &__copy { grid-row: 1; padding: 1.75rem 1rem 0; }
+  &--photo &__lead { grid-row: 3; margin: 0; padding: 1.25rem 1rem 1.75rem; }
+  &__photo {
+    grid-row: 2;
+    display: block;
+    width: 100%;
+    margin-top: -.5rem;
+    aspect-ratio: 16 / 9; // 人形が全員入るように、写真全体を見せる
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, #000 18%); // コピーとの境目をぼかす
+  }
+
+  @media (min-width: $bp-md) {
+    padding: 3rem 4rem;
+    &__copy { font-size: clamp(2rem, 4.1vw, 2.875rem); line-height: 1.45; }
+
+    &--photo { padding: 0; }
+    // 写真、明るくする膜、文字を同じマスに重ねる
+    &__photo, &--photo::after, &--photo &__copy { grid-area: 1 / 1; }
+    &__photo { margin: 0; aspect-ratio: 1.9; object-position: center 45%; mask-image: none; }
+    // 膜は右上だけ。人形の頭（高さの半分あたり）までに消す
+    &--photo::after {
+      content: "";
+      background: linear-gradient(to left, rgba($c-hero, .7), rgba($c-hero, .7) 47%, rgba($c-hero, 0) 62%);
+      mask-image: linear-gradient(#000 45%, transparent 57%);
+    }
+    &--photo &__copy { z-index: 1; align-self: start; margin: 9% 0 0 53%; padding: 0; }
+    &--photo &__lead { grid-row: 2; padding: 1.5rem 2rem 2rem; }
+  }
+
+  @media (min-width: $bp-lg) {
+    &--photo &__body { z-index: 1; grid-area: 1 / 1; display: block; align-self: start; margin: 2.75% 0 0 53%; padding-right: 2rem; }
+    &--photo &__copy { margin: 0; }
+    &--photo &__lead { margin-top: .75rem; padding: 0; font-size: .9375rem; line-height: 1.8; }
+  }
+}

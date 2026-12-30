@@ -5,7 +5,7 @@ import Footer from "@/components/Footer.astro";
 
 interface Props { title?: string; description?: string }
 const { title, description } = Astro.props;
-const siteName = "M&A社労士事務所";
+const siteName = "M&A社会保険労務士事務所";
 ---
 <!doctype html>
 <html lang="ja">
@@ -18,9 +18,12 @@ const siteName = "M&A社労士事務所";
   </head>
   <body>
     <Header />
-    <main class="l-main">
-      {title && <h1>{title}</h1>}
-      <slot />
+    <main>
+      <slot name="hero" />
+      <div class="l-main">
+        {title && <h1>{title}</h1>}
+        <slot />
+      </div>
     </main>
     <Footer />
   </body>

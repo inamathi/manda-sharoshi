@@ -1,4 +1,4 @@
-# M&A社労士事務所 Webサイト
+# M&A社会保険労務士事務所 Webサイト
 
 Astro 7 + EmDash（登録画面つきCMS）+ Cloudflare（D1 = データベース / R2 = 画像・PDF）
 

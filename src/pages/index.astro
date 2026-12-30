@@ -1,8 +1,13 @@
 ---
+import "./index.scss";
 import { getEmDashCollection } from "emdash";
 import Layout from "@/layouts/Layout.astro";
 import TopicsList from "@/components/TopicsList.astro";
-import { guideItems } from "@/data/navItems";
+import GuideList from "@/components/GuideList.astro";
+
+// 写真は src/assets/top.jpg（png / webp も可）に置くと自動で表示される
+const photos = import.meta.glob<string>("/src/assets/top.{jpg,jpeg,png,webp}", { eager: true, query: "?url", import: "default" });
+const photo = Object.values(photos)[0];
 
 const { entries, error } = await getEmDashCollection("topics", {
   status: "published", orderBy: { date: "desc" }, limit: 5,
@@ -10,11 +15,16 @@ const { entries, error } = await getEmDashCollection("topics", {
 if (error) console.error("TOPICSの取得に失敗", error);
 ---
 <Layout>
-  <h1>M&amp;A社労士事務所</h1>
-  <p class="c-draft">【原稿待ち】事務所の紹介文とメイン画像を入れてください。</p>
+  <div slot="hero" class:list={["p-hero", { "p-hero--photo": photo }]}>
+    {photo && <img class="p-hero__photo" src={photo} alt="" />}
+    <div class="p-hero__body">
+      <h1 class="p-hero__copy"><span>経営者のとなりで、</span><span>働く人のそばで。</span></h1>
+      <p class="p-hero__lead">「M」はManagement（経営者）、「A」はAssociate（共同する）。経営者と共同して労務管理を行い、企業の発展に役立つパートナーを目指しています。</p>
+    </div>
+  </div>
 
   <h2>業務案内</h2>
-  <ul>{guideItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+  <GuideList />
 
   <h2>TOPICS</h2>
   {error ? <p>お知らせを読み込めませんでした。</p> : <TopicsList items={entries} />}

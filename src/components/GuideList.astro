@@ -1,0 +1,18 @@
+---
+import "./GuideList.scss";
+import GuideIcon from "./GuideIcon.astro";
+import { guideItems } from "@/data/navItems";
+---
+<ul class="c-guide">
+  {guideItems.map((item) => (
+    <li>
+      <a class="c-guide__link" href={item.href}>
+        <span class="c-guide__icon"><GuideIcon name={item.icon} size={52} /></span>
+        <span class="c-guide__body">
+          <span class="c-guide__label">{item.label}</span>
+          <span class="c-guide__text">{item.text}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

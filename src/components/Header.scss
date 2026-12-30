@@ -3,9 +3,45 @@
 .l-header {
   border-bottom: 1px solid $c-line;
 
-  &__inner { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 1rem; }
-  &__logo { color: $c-text; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
-  &__toggle { padding: .5rem 1rem; border: 1px solid $c-main; border-radius: 4px; background: #fff; color: $c-main; font: inherit; }
+  &__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; max-width: 1120px; margin: 0 auto; padding: .75rem 1rem; }
+  &__logo {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: $c-text;
+    font-size: clamp(.6875rem, 3.7vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    img { flex: none; width: 48px; height: 48px; }
+  }
+
+  &__name { word-break: keep-all; }
+
+  // 電話：スマホではロゴの下に1段、768px以上では右側に置く
+  &__tel {
+    flex-basis: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.4;
+    p { margin: 0; font-size: .8125rem; }
+  }
+  &__tel-number {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .25rem 0;
+    color: $c-text;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover { text-decoration: underline; }
+  }
+  &__toggle { flex: none; padding: .5rem .75rem; border: 1px solid $c-main; border-radius: 4px; background: #fff; color: $c-main; font: inherit; }
   &__nav { display: none; &.is-open { display: block; } }
   &__list { max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
   &__link {
@@ -15,6 +51,13 @@
     text-decoration: none;
     &[aria-current="page"] { color: $c-main; font-weight: 700; }
     &:hover { text-decoration: underline; }
+  }
+
+  @media (min-width: $bp-md) {
+    &__logo { flex: none; font-size: 1.5rem; img { width: 64px; height: 64px; } }
+    &__tel { flex: none; align-items: flex-end; margin-left: auto; }
+    &__tel-number { padding: 0; font-size: 1.75rem; }
+    &__toggle { order: 1; }
   }
 
   @media (min-width: $bp-lg) {

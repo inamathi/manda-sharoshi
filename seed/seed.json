@@ -2,7 +2,7 @@
   "$schema": "https://emdashcms.com/seed.schema.json",
   "version": "1",
   "defaultLocale": "ja",
-  "settings": { "title": "M&A社労士事務所" },
+  "settings": { "title": "M&A社会保険労務士事務所" },
   "collections": [
     {
       "slug": "topics", "label": "TOPICS", "labelSingular": "記事", "icon": "file-text",
