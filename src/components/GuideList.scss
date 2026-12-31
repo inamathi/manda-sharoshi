@@ -49,3 +49,22 @@
     &__text { margin-top: .5rem; font-size: .9375rem; }
   }
 }
+
+// アイコンとタイトルだけの小さいカード。横一列に6枚（スマホは3枚ずつ2段）
+.c-guide--compact {
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+  .c-guide__link { flex-direction: column; gap: .5rem; padding: .875rem .25rem; }
+  .c-guide__link[aria-current="page"] { border-color: $c-accent; background: $c-accent-bg; .c-guide__icon { background: #fff; } }
+  .c-guide__icon { width: 56px; height: 56px; svg { width: 34px; height: 34px; } }
+  .c-guide__label { font-size: .8125rem; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(6, 1fr);
+    gap: .75rem;
+    .c-guide__link { padding: 1.25rem .5rem; }
+  }
+  @media (min-width: $bp-lg) {
+    .c-guide__icon { width: 72px; height: 72px; svg { width: 44px; height: 44px; } }
+    .c-guide__label { font-size: .9375rem; }
+  }
+}

@@ -1,0 +1,66 @@
+@use "../../styles/var" as *;
+
+// TOPICSの記事ページ。長文なので、1行が長くなりすぎない幅にする
+.p-topic {
+  max-width: 800px;
+  margin: 0 auto;
+
+  &__header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid #f0dcbc; }
+  &__date { color: $c-sub; font-size: .875rem; }
+  &__subtitle { margin: .5rem 0 0; color: $c-accent-text; font-weight: 700; }
+  &__title { margin: .25rem 0 0; font-size: clamp(1.375rem, 5vw, 1.875rem); }
+
+  // 質問（青）と回答（オレンジ）の囲み。スマホはアイコンの右に見出し、その下に文章
+  &__qa {
+    --qa-color: #2f679f;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: .75rem 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    border: 2px solid #a9c8e6;
+    border-radius: 12px;
+    background: #f1f7fc;
+    @media (min-width: $bp-md) { gap: .5rem 1.5rem; padding: 1.5rem; }
+  }
+  &__qa--a { --qa-color: #{$c-accent}; border-color: #f5c27a; background: #fff8ec; }
+  &__icon {
+    width: 72px;
+    height: 72px;
+    @media (min-width: $bp-md) { grid-row: span 2; align-self: start; width: 112px; height: 112px; }
+  }
+  &__label { display: flex; align-items: center; gap: .5rem; margin: 0; color: var(--qa-color); font-size: 1.125rem; }
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--qa-color);
+    color: #fff;
+  }
+  &__question { font-weight: 700; }
+  &__qa &__text {
+    grid-column: 1 / -1;
+    @media (min-width: $bp-md) { grid-column: 2; }
+  }
+
+  &__text {
+    min-width: 0;
+    line-height: 2;
+    text-align: justify; // 両端揃え
+    overflow-wrap: anywhere;
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+  }
+  &__body {
+    margin: 2.5rem 0;
+    > p { text-indent: 1em; } // 段落の1字下げ
+  }
+
+  &__points { margin: 2.5rem 0; padding: 1.25rem; border: 1px dotted #999; border-radius: 10px; background: #f5f5f5; }
+  &__points-title { margin: 0 0 .75rem; color: $c-accent-text; font-size: 1.125rem; }
+  &__points ul { padding-left: 1.25em; }
+  &__back { margin-top: 3rem; }
+}

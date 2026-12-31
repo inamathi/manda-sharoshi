@@ -1,8 +1,25 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import GuideLayout from "@/layouts/GuideLayout.astro";
 export const prerender = true;
 ---
-<Layout title="就業規則作成">
-  <p class="c-draft">【原稿待ち】業務の内容、対象、流れを入れてください。</p>
-  <p><a class="c-button" href="/contact">この業務について問い合わせる</a></p>
-</Layout>
+<GuideLayout
+  title="就業規則の作成"
+  description="就業規則の新規作成や変更、現状の就業規則の診断などを行っています。"
+  lead="就業規則の新規作成や変更、現状の就業規則の診断などを行います"
+  image="work-rules_main.webp"
+  contact="就業規則に関するお問い合わせはこちらから"
+>
+  <ul class="p-guide__list">
+    <li>「社員が明日辞めたいと言ってきた」</li>
+    <li>「時間外に会社にいただけで残業代を請求してきた」</li>
+    <li>「業務に支障があるのに有給休暇を申請してきた」</li>
+    <li>「社内でセクハラが判明した」</li>
+    <li>「人事トラブル（問題社員など）を解決したい」</li>
+    <li>「就業規則が法改正に対応していない」</li>
+  </ul>
+  <p>など、職場でのトラブルを避けるにはしっかりとした就業規則が不可欠です。就業規則は会社のルールブックです。就業規則がしっかり遵守されることで会社のトラブル防止だけでなく効率的な業務を行うことが出来ます。また、日々法改正が行われる中、社員に対してきちんとした迅速な対応がなされなければ社内の不満・不平が起こり混乱を招きます。この機会にもう一度就業規則を見直されてはいかがでしょうか？</p>
+  <Fragment slot="note">
+    <p>※就業規則の他にも賃金規定、退職金規定等様々な規定があります。</p>
+    <p>※就業規則は労働者が10人以上いる場合、必ず作成しなければなりません。</p>
+  </Fragment>
+</GuideLayout>

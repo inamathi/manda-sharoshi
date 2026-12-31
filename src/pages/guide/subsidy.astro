@@ -1,8 +1,14 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import GuideLayout from "@/layouts/GuideLayout.astro";
 export const prerender = true;
 ---
-<Layout title="助成金の申請">
-  <p class="c-draft">【原稿待ち】業務の内容、対象、流れを入れてください。</p>
-  <p><a class="c-button" href="/contact">この業務について問い合わせる</a></p>
-</Layout>
+<GuideLayout
+  title="助成金の申請"
+  description="各種助成金の申請書類の作成や申請の代行、受給できるかどうかの診断やご相談を行っています。"
+  lead="各種助成金の申請の代行を行い審査を受けます"
+  image="subsidy_main.webp"
+  contact="助成金の申請に関するお問い合わせはこちらから"
+>
+  <p>従業員を雇用する時など、要件を満たせば国から助成金がもらえます。</p>
+  <p>例えば「キャリアアップ助成金正社員転換コース」の場合、各受給要件を満たした場合、１人につき57万円を受給することができます。この他にも多くの助成金の申請制度があります。当事務所ではこれらの助成金に対して申請書類の作成や申請を代行しております。その他、受給が受けられるかどうかの診断やご相談なども行っておりますのでお気軽にお問い合わせください。</p>
+</GuideLayout>

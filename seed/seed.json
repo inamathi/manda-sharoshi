@@ -9,10 +9,14 @@
       "sortOrder": 1, "supports": ["drafts", "revisions", "scheduling"],
       "urlPattern": "/topics/{slug}", "dateField": "date",
       "fields": [
+        { "slug": "subtitle", "label": "サブタイトル", "type": "string" },
         { "slug": "title", "label": "タイトル", "type": "string", "required": true },
         { "slug": "date", "label": "掲載日", "type": "datetime", "required": true, "indexed": true },
         { "slug": "image", "label": "画像（なくても可）", "type": "image" },
+        { "slug": "question", "label": "質問", "type": "portableText" },
+        { "slug": "answer", "label": "回答", "type": "portableText" },
         { "slug": "body", "label": "本文", "type": "portableText" },
+        { "slug": "points", "label": "ポイント", "type": "portableText" },
         { "slug": "pdf", "label": "添付PDF（なくても可）", "type": "file" }
       ]
     },

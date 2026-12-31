@@ -1,5 +1,13 @@
 @use "./var" as *;
 
+// 番号用の細長い書体（英数字のみ）
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-600.woff2") format("woff2");
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
@@ -11,11 +19,53 @@ body {
 h1, h2, h3 { line-height: 1.4; }
 h1 { font-size: 1.75rem; margin: 0 0 1.5rem; }
 h2 { font-size: 1.25rem; margin: 2.5rem 0 1rem; }
+// 各ページの見出しの飾り。h1：ベタと線の正方形をずらして重ねて下線、h2：左にオレンジの縦線
+.l-main > h1 {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 0 0 .625rem 2.375rem;
+  border-bottom: 1px solid #f0dcbc;
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: calc(.7em - 12px);
+    left: 0;
+    width: 17px;
+    height: 17px;
+    animation: h1-swap 12s infinite;
+  }
+  &::before { background: $c-accent-bright; }
+  &::after { border: 2px solid $c-accent-bright; transform: translate(7px, 7px); animation-delay: -6s; } // 半周ずらす
+  // 端末で「視差効果を減らす」を設定している人には動かさない
+  @media (prefers-reduced-motion: reduce) { &::before, &::after { animation: none; } }
+}
+// 2つの正方形が、互いを回り込むようにゆっくり入れ替わる
+@keyframes h1-swap {
+  0%, 20% { transform: translate(0, 0); animation-timing-function: ease-in; }
+  35% { transform: translate(7px, 0); animation-timing-function: ease-out; }
+  50%, 70% { transform: translate(7px, 7px); animation-timing-function: ease-in; }
+  85% { transform: translate(0, 7px); animation-timing-function: ease-out; }
+  100% { transform: translate(0, 0); }
+}
+.l-main > h2 {
+  position: relative;
+  padding-left: 1rem;
+  &::before {
+    content: "";
+    position: absolute;
+    top: .125rem;
+    bottom: .125rem;
+    left: 0;
+    width: 5px;
+    border-radius: 3px;
+    background: $c-accent-bright;
+  }
+}
 a { color: $c-main; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid $c-main; outline-offset: 2px; }
 
-.l-main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.l-main { max-width: $w-content; margin: 0 auto; padding: 2rem 1rem 4rem; }
 
 // 表（報酬表・事務所概要で共用）
 .c-table {

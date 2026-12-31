@@ -1,8 +1,13 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import GuideLayout from "@/layouts/GuideLayout.astro";
 export const prerender = true;
 ---
-<Layout title="社会保険事務">
-  <p class="c-draft">【原稿待ち】業務の内容、対象、流れを入れてください。</p>
-  <p><a class="c-button" href="/contact">この業務について問い合わせる</a></p>
-</Layout>
+<GuideLayout
+  title="社会保険の事務"
+  description="入社や退社、病気や出産などに伴う年金事務所への届け出や、各種給付の手続きを代行しています。"
+  lead="年金事務所への届け出や各種給付についてのサポートを行います"
+  image="social-insurance_main.webp"
+  contact="社会保険の事務に関するお問い合わせはこちらから"
+>
+  <p>新規の会社の立ち上げ、従業員の入社や退社、または病気や出産などに伴い、年金事務所へは様々な書類を提出する必要があります。また、各月・毎年において、届出のための計算や適正な資料作成が求められます。私ども社会保険労務士は、これらの手続きや各種給付についてのご質問に関して一括して代行させていただきます。</p>
+</GuideLayout>

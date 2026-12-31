@@ -1,23 +1,59 @@
 ---
+import "./slug.scss";
 import { getEmDashEntry } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import Layout from "@/layouts/Layout.astro";
 import { formatDate } from "@/lib/format";
 import { fileUrl } from "@/lib/file";
+import iconQuestion from "@/assets/topics_icon-question.webp";
+import iconAnswer from "@/assets/topics_icon-answer.webp";
 
 const { entry, error } = await getEmDashEntry("topics", Astro.params.slug!);
 if (error) { console.error("記事の取得に失敗", error); return new Response("記事を読み込めませんでした", { status: 500 }); }
 // 本文なしの404を返すと、Astroが404ページを表示する
 if (!entry) return new Response(null, { status: 404 });
 
-const { title, date, image, body, pdf } = entry.data;
+const { subtitle, title, date, image, question, answer, body, points, pdf } = entry.data;
 const day = formatDate(date);
 const pdfUrl = fileUrl(pdf);
+
+// 登録画面で一度触った欄は、空でも「空の段落」が残る。中身があるときだけ表示する
+type Block = { _type: string; children?: { text?: string }[] };
+const hasContent = (value: unknown) => Array.isArray(value)
+  && (value as Block[]).some((b) => b._type !== "block" || b.children?.some((c) => c.text?.trim()));
 ---
-<Layout title={title}>
-  {day && <p><time datetime={day.iso}>{day.label}</time></p>}
-  {image && <Image image={image} />}
-  {body && <PortableText value={body} />}
-  {pdfUrl && <p><a href={pdfUrl} target="_blank" rel="noopener">添付PDFを開く</a></p>}
-  <p><a href="/topics">TOPICS一覧へ</a></p>
+<Layout title={title} heading={false}>
+  <article class="p-topic">
+    <header class="p-topic__header">
+      {day && <time class="p-topic__date" datetime={day.iso}>{day.label}</time>}
+      {subtitle && <p class="p-topic__subtitle">{subtitle}</p>}
+      <h1 class="p-topic__title">{title}</h1>
+    </header>
+
+    {image && <Image image={image} />}
+
+    {hasContent(question) && (
+      <section class="p-topic__qa p-topic__qa--q">
+        <img class="p-topic__icon" src={iconQuestion.src} alt="" width="96" height="96" />
+        <h2 class="p-topic__label"><span class="p-topic__mark">Q</span>質問</h2>
+        <div class="p-topic__text p-topic__question"><PortableText value={question} /></div>
+      </section>
+    )}
+    {hasContent(answer) && (
+      <section class="p-topic__qa p-topic__qa--a">
+        <img class="p-topic__icon" src={iconAnswer.src} alt="" width="96" height="96" />
+        <h2 class="p-topic__label"><span class="p-topic__mark">A</span>回答</h2>
+        <div class="p-topic__text"><PortableText value={answer} /></div>
+      </section>
+    )}
+    {hasContent(body) && <div class="p-topic__text p-topic__body"><PortableText value={body} /></div>}
+    {hasContent(points) && (
+      <section class="p-topic__points">
+        <h2 class="p-topic__points-title">今月のポイント</h2>
+        <div class="p-topic__text"><PortableText value={points} /></div>
+      </section>
+    )}
+    {pdfUrl && <p><a href={pdfUrl} target="_blank" rel="noopener">添付PDFを開く</a></p>}
+    <p class="p-topic__back"><a href="/topics">TOPICS一覧へ</a></p>
+  </article>
 </Layout>

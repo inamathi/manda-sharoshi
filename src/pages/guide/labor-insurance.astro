@@ -1,8 +1,13 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import GuideLayout from "@/layouts/GuideLayout.astro";
 export const prerender = true;
 ---
-<Layout title="労働保険事務">
-  <p class="c-draft">【原稿待ち】業務の内容、対象、流れを入れてください。</p>
-  <p><a class="c-button" href="/contact">この業務について問い合わせる</a></p>
-</Layout>
+<GuideLayout
+  title="労働保険の事務"
+  description="労働災害に関する書類や、新規立ち上げ、入退社などに伴う労働保険の書類の作成と届け出を代行しています。"
+  lead="労働災害に関する書類などの作成や届け出を代行いたします"
+  image="labor-insurance_main.webp"
+  contact="労働保険の事務に関するお問い合わせはこちらから"
+>
+  <p>事業主が就業中にケガをしたが、労災保険に加入することが可能なのか？勤務中、通勤中に従業員がケガや事故を起こした場合どうしたらよいか？など労働災害はいつ起こるか分かりません。そんな時はすぐに社会保険労務士にご一報ください。事業主様に代わって労災関係のスペシャリストが迅速に対応いたします。また、社会保険と同様、新規立ち上げ、入退社等に際して様々な書類の作成、提出が必要です。</p>
+</GuideLayout>

@@ -1,8 +1,13 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import GuideLayout from "@/layouts/GuideLayout.astro";
 export const prerender = true;
 ---
-<Layout title="労務相談／年金相談">
-  <p class="c-draft">【原稿待ち】業務の内容、対象、流れを入れてください。</p>
-  <p><a class="c-button" href="/contact">この業務について問い合わせる</a></p>
-</Layout>
+<GuideLayout
+  title="労務相談／年金相談"
+  description="人事トラブルや賃金、退職など労務に関する問題や、年金についてのご相談をお受けしています。"
+  lead="人事トラブルなど、労務に関する問題や年金相談はスペシャリストにお任せください"
+  image="consultation_main.webp"
+  contact="労務相談／年金相談に関するお問い合わせはこちらから"
+>
+  <p>会社を経営していくにあたり、様々な問題が発生します。特に多いのが、人事トラブルなど労務に関する問題です。賃金の問題や退職についての問題など、頭の痛いものばかりです。また、最近話題になっている年金問題など心配になっている方も多いのではないでしょうか？そのようなトラブルや相談については、労務管理、年金のスペシャリストである社会保険労務士にお任せください！スムーズに解決できるご提案を致します。</p>
+</GuideLayout>

@@ -1,8 +1,13 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import GuideLayout from "@/layouts/GuideLayout.astro";
 export const prerender = true;
 ---
-<Layout title="給与計算業務">
-  <p class="c-draft">【原稿待ち】業務の内容、対象、流れを入れてください。</p>
-  <p><a class="c-button" href="/contact">この業務について問い合わせる</a></p>
-</Layout>
+<GuideLayout
+  title="給与計算の業務"
+  description="給与・賞与計算の業務を代行しています。専用ソフトを使い、法改正にも対応いたします。"
+  lead="毎月発生する給与計算などの面倒な業務を代行いたします"
+  image="payroll_main.webp"
+  contact="給与計算業務に関するお問い合わせはこちらから"
+>
+  <p>給与・賞与計算の業務が本来の業務に支障をきたす、社員に計算を任せたくない等、給与・賞与計算に負担を感じていませんか？そんな事業主の方は当事務所にお任せ下さい。労務管理のスペシャリストがあなたに代わって給与・賞与計算を行います。本来の業務に専念でき、専門の給与・賞与ソフトを使用して安価なコストで対応いたします。アウトソーシングだから社員に情報が漏れることは無く、将来的に給与担当社員が辞めても安心です。さらに、法改正にもリアルタイムに対応いたします。</p>
+</GuideLayout>

@@ -2,7 +2,7 @@
 import "./TopicsList.scss";
 import { formatDate } from "@/lib/format";
 
-interface Props { items: { id: string; data: { title: string; date?: unknown } }[] }
+interface Props { items: { id: string; data: { title: string; subtitle?: string; date?: unknown } }[] }
 const { items } = Astro.props;
 ---
 {items.length === 0 ? <p>現在、お知らせはありません。</p> : (
@@ -12,7 +12,10 @@ const { items } = Astro.props;
       return (
         <li class="c-topics__item">
           {date && <time class="c-topics__date" datetime={date.iso}>{date.label}</time>}
-          <a href={`/topics/${encodeURIComponent(item.id)}`}>{item.data.title}</a>
+          <div>
+            {item.data.subtitle && <span class="c-topics__subtitle">{item.data.subtitle}</span>}
+            <a href={`/topics/${encodeURIComponent(item.id)}`}>{item.data.title}</a>
+          </div>
         </li>
       );
     })}

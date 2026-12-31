@@ -6,8 +6,9 @@
   list-style: none;
   &__item { padding: .875rem 0; border-bottom: 1px solid $c-line; }
   &__date { display: block; color: $c-sub; font-size: .875rem; }
+  &__subtitle { display: block; color: $c-sub; font-size: .875rem; }
   @media (min-width: $bp-md) {
     &__item { display: flex; gap: 1.5rem; }
-    &__date { flex: 0 0 8em; font-size: 1rem; }
+    &__date { flex: 0 0 8em; font-size: 1rem; white-space: nowrap;}
   }
 }

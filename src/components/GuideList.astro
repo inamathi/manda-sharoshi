@@ -2,15 +2,20 @@
 import "./GuideList.scss";
 import GuideIcon from "./GuideIcon.astro";
 import { guideItems } from "@/data/navItems";
+
+// compact：アイコンとタイトルだけの小さいカード（業務案内の各ページの下に置く）
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "");
 ---
-<ul class="c-guide">
+<ul class:list={["c-guide", compact && "c-guide--compact"]}>
   {guideItems.map((item) => (
     <li>
-      <a class="c-guide__link" href={item.href}>
+      <a class="c-guide__link" href={item.href} aria-current={path === item.href ? "page" : undefined}>
         <span class="c-guide__icon"><GuideIcon name={item.icon} size={52} /></span>
         <span class="c-guide__body">
           <span class="c-guide__label">{item.label}</span>
-          <span class="c-guide__text">{item.text}</span>
+          {!compact && <span class="c-guide__text">{item.text}</span>}
         </span>
       </a>
     </li>

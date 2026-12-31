@@ -33,8 +33,9 @@ $c-hero-text: #3d2513; // 木の色に合わせたこげ茶
   }
   &--photo &__body { display: contents; }
   &--photo &__copy { grid-row: 1; padding: 1.75rem 1rem 0; }
-  &--photo &__lead { grid-row: 3; margin: 0; padding: 1.25rem 1rem 1.75rem; }
+  &--photo &__lead { grid-row: 3; max-width: none; margin: 0; padding: 1.25rem 1rem 0; background: #fff; color: $c-text; }
   &__photo {
+    height: auto;
     grid-row: 2;
     display: block;
     width: 100%;
@@ -55,16 +56,16 @@ $c-hero-text: #3d2513; // 木の色に合わせたこげ茶
     // 膜は右上だけ。人形の頭（高さの半分あたり）までに消す
     &--photo::after {
       content: "";
-      background: linear-gradient(to left, rgba($c-hero, .7), rgba($c-hero, .7) 47%, rgba($c-hero, 0) 62%);
+      background: linear-gradient(to left, rgba($c-hero, .5), rgba($c-hero, .5) 47%, rgba($c-hero, 0) 62%);
       mask-image: linear-gradient(#000 45%, transparent 57%);
     }
     &--photo &__copy { z-index: 1; align-self: start; margin: 9% 0 0 53%; padding: 0; }
-    &--photo &__lead { grid-row: 2; padding: 1.5rem 2rem 2rem; }
+    &--photo &__lead { grid-row: 2; padding-top: 1.5rem; }
   }
 
   @media (min-width: $bp-lg) {
     &--photo &__body { z-index: 1; grid-area: 1 / 1; display: block; align-self: start; margin: 2.75% 0 0 53%; padding-right: 2rem; }
     &--photo &__copy { margin: 0; }
-    &--photo &__lead { margin-top: .75rem; padding: 0; font-size: .9375rem; line-height: 1.8; }
+    &--photo &__lead { margin-top: .75rem; padding: 0; background: none; color: inherit; font-size: .9375rem; line-height: 1.8; }
   }
 }
